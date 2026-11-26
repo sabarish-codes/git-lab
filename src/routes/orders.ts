@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { orders } from "../data/orders";
-import { isValidTotal } from "../utils/validate";
+import { isValidAmount, isValidCustomer } from "../utils/validate";
 
 export const ordersRouter = Router();
 
@@ -21,7 +21,7 @@ ordersRouter.get("/:id", (req, res) => {
 
 ordersRouter.post("/", (req, res) => {
   const { customer, total } = req.body;
-  if (!customer || !isValidTotal(total) || total > 100000) {
+  if (!isValidCustomer(customer) || !isValidAmount(total) || total > 100000) {
     res.status(400).json({ error: "invalid order" });
     return;
   }
@@ -47,7 +47,7 @@ ordersRouter.patch("/:id", (req, res) => {
     return;
   }
   const { total } = req.body;
-  if (!isValidTotal(total)) {
+  if (!isValidAmount(total)) {
     res.status(400).json({ error: "invalid total" });
     return;
   }
