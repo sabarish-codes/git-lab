@@ -1,3 +1,5 @@
+import { config } from "../config";
+
 export function formatTotal(total: number): string {
-  return `INR ${total.toFixed(2)}`;
+  return `${config.currency} ${total.toFixed(2)}`;
 }
