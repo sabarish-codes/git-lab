@@ -21,7 +21,7 @@ ordersRouter.get("/:id", (req, res) => {
 
 ordersRouter.post("/", (req, res) => {
   const { customer, total } = req.body;
-  if (!customer || !isValidTotal(total)) {
+  if (!customer || !isValidTotal(total) || total > 100000) {
     res.status(400).json({ error: "invalid order" });
     return;
   }
@@ -38,4 +38,19 @@ ordersRouter.delete("/:id", (req, res) => {
   }
   orders.splice(index, 1);
   res.status(204).send();
+});
+
+ordersRouter.patch("/:id", (req, res) => {
+  const order = orders.find((o) => o.id === Number(req.params.id));
+  if (!order) {
+    res.status(404).json({ error: "not found" });
+    return;
+  }
+  const { total } = req.body;
+  if (!isValidTotal(total)) {
+    res.status(400).json({ error: "invalid total" });
+    return;
+  }
+  order.total = total;
+  res.json(order);
 });
