@@ -19,3 +19,7 @@ function compareByTotal(isAscending: boolean){
         : (a: Order, b: Order) => b.total - a.total || a.id - b.id;
 }
 
+export function sortByCustomer(list: Order[]): Order[] {
+  return [...list].sort((a, b) => a.customer.localeCompare(b.customer));
+}
+
