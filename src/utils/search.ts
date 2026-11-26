@@ -8,3 +8,7 @@ export function sortByTotal(list: Order[], direction: "asc" | "desc" = "desc"): 
   const sign = direction === "asc" ? 1 : -1;
   return [...list].sort((a, b) => sign * (a.total - b.total));
 }
+
+export function topOrders(list: Order[], count: number): Order[] {
+  return sortByTotal(list).slice(0, count);
+}
