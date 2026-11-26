@@ -15,7 +15,7 @@ export function topOrders(list: Order[], count: number): Order[] {
 
 function compareByTotal(isAscending: boolean){
   return isAscending
-        ? (a: Order, b: Order) => a.total - b.total
-        : (a: Order, b: Order) => b.total - a.total;
+        ? (a: Order, b: Order) => a.total - b.total || a.id - b.id
+        : (a: Order, b: Order) => b.total - a.total || a.id - b.id;
 }
 
