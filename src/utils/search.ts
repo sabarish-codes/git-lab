@@ -4,6 +4,7 @@ export function matchesQuery(order: Order, query: string): boolean {
   return order.customer.toLowerCase().includes(query.toLowerCase());
 }
 
-export function sortByTotal(list: Order[]): Order[] {
-  return [...list].sort((a, b) => b.total - a.total);
+export function sortByTotal(list: Order[], direction: "asc" | "desc" = "desc"): Order[] {
+  const sign = direction === "asc" ? 1 : -1;
+  return [...list].sort((a, b) => sign * (a.total - b.total));
 }
