@@ -10,3 +10,4 @@ Run: `npm run dev`
 - GET /orders/:id
 - POST /orders
 - DELETE /orders/:id
+Search helpers live in src/utils/search.ts
