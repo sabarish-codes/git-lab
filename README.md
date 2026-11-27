@@ -12,3 +12,4 @@ Run: `npm run dev`
 - DELETE /orders/:id
 Search helpers live in src/utils/search.ts
 Pagination helper lives in src/utils/paginate.ts
+Filters live in src/utils/filter.ts
