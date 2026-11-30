@@ -15,3 +15,4 @@ Pagination helper lives in src/utils/paginate.ts
 Filters live in src/utils/filter.ts
 Revenue helper: revenue in src/utils/summary.ts
 Summary helpers: averagePaidOrder in src/utils/summary.ts
+Discount helper: discountedTotal in src/utils/discount.ts
