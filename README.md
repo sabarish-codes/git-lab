@@ -18,3 +18,4 @@ Summary helpers: averagePaidOrder in src/utils/summary.ts
 Discount helper: discountedTotal in src/utils/discount.ts
 Discount helpers: bulkDiscount in src/utils/discount.ts
 
+Tax helpers live in src/utils/tax.ts
