@@ -1,3 +1,5 @@
 export function normalizePhone(raw: string): string {
-  return raw.replace(/\D/g, "");
+  const trimmed = raw.trim();
+  const digits = trimmed.replace(/\D/g, "");
+  return trimmed.startsWith("+") ? `+${digits}` : digits;
 }
