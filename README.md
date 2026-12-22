@@ -21,3 +21,4 @@ Discount helpers: bulkDiscount in src/utils/discount.ts
 Label helpers live in src/utils/label.ts
 CSV helpers live in src/utils/csv.ts
 Branch protection is on for main: changes go through pull requests.
+SMS: set SMS_API_KEY in your environment before sending.
