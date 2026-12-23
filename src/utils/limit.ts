@@ -1,3 +1,3 @@
 export function clampLimit(limit: number): number {
-  return Math.min(limit, 100);
+  return Math.min(Math.max(limit, 1), 100);
 }
